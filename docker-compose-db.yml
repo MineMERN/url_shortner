@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo
+    # container_name: mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27018:27017"
+    networks:
+      - internal
+    
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    external: true

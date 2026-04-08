@@ -1,0 +1,19 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    # depends_on:
+    #   - mongo
+    # container_name: express_server
+    environment:
+      PORT: ${PORT}
+    networks:
+      - internal
+    ports:
+      - "${PORT}:${PORT}"
+    
+networks:
+  internal:
+    driver: bridge
